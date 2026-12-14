@@ -20,10 +20,10 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        obsidian: '#06080d',
-                        cardSurface: '#0d121d',
-                        electricCyan: '#00d2ff',
-                        emeraldAccent: '#10b981',
+                        obsidian: '#070b14',
+                        cardSurface: '#0f172a',
+                        electricCyan: '#38bdf8',
+                        indigoAccent: '#818cf8',
                     }
                 }
             }
@@ -31,10 +31,10 @@
     </script>
     <style>
         :root {
-            --bg-obsidian: #06080d;
-            --card-surface: #0d121d;
-            --cyan-glow: #00d2ff;
-            --emerald-glow: #10b981;
+            --bg-obsidian: #070b14;
+            --card-surface: #0f172a;
+            --cyan-glow: #38bdf8;
+            --indigo-glow: #818cf8;
         }
 
         * {
@@ -52,14 +52,14 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #06080d;
+            background: #070b14;
         }
         ::-webkit-scrollbar-thumb {
             background: #1e293b;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #00d2ff;
+            background: #38bdf8;
         }
 
         /* Top Glowing Scroll Progress Bar */
@@ -69,8 +69,8 @@
             left: 0;
             height: 3px;
             width: 0%;
-            background: linear-gradient(90deg, #00d2ff, #10b981, #38bdf8);
-            box-shadow: 0 0 12px rgba(0, 210, 255, 0.8);
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #10b981);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
             z-index: 100;
             transition: width 0.08s ease-out;
         }
@@ -78,10 +78,10 @@
         /* Spotlight Glassmorphic Cards */
         .spotlight-card {
             position: relative;
-            background: rgba(13, 18, 29, 0.78);
+            background: rgba(15, 23, 42, 0.76);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             overflow: hidden;
             transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
         }
@@ -94,8 +94,8 @@
             padding: 1px;
             background: radial-gradient(
                 450px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-                rgba(0, 210, 255, 0.45),
-                rgba(16, 185, 129, 0.15) 40%,
+                rgba(56, 189, 248, 0.45),
+                rgba(129, 140, 248, 0.18) 40%,
                 transparent 70%
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -112,7 +112,7 @@
             inset: 0;
             background: radial-gradient(
                 500px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-                rgba(0, 210, 255, 0.06),
+                rgba(56, 189, 248, 0.06),
                 transparent 60%
             );
             pointer-events: none;
@@ -126,7 +126,7 @@
         }
 
         .spotlight-card:hover {
-            box-shadow: 0 18px 40px -15px rgba(0, 210, 255, 0.14);
+            box-shadow: 0 18px 40px -15px rgba(56, 189, 248, 0.14);
         }
 
         /* 3D Tilt Wrapper */
@@ -140,10 +140,10 @@
             display: inline-block;
             width: 3px;
             height: 1.15em;
-            background-color: #00d2ff;
+            background-color: #38bdf8;
             margin-left: 4px;
             vertical-align: middle;
-            box-shadow: 0 0 8px #00d2ff;
+            box-shadow: 0 0 8px #38bdf8;
             animation: blink 0.85s infinite;
         }
 
@@ -155,7 +155,7 @@
         /* Scroll Reveal */
         .reveal {
             opacity: 0;
-            transform: translateY(26px);
+            transform: translateY(24px);
             transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal.active {
@@ -182,29 +182,26 @@
         }
     </style>
 </head>
-<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-[#00d2ff]/25 selection:text-[#00d2ff]">
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-[#38bdf8]/25 selection:text-[#38bdf8]">
 
     <!-- Top Scroll Progress Bar -->
     <div id="scroll-progress"></div>
 
-    <!-- Full-Viewport Neural/Particle Network Canvas -->
-    <canvas id="neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-70"></canvas>
-
     <!-- Sticky Glassmorphic Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-[#06080d]/80 backdrop-blur-xl border-b border-white/[0.07]">
+    <header class="fixed top-0 left-0 right-0 z-40 bg-[#070b14]/85 backdrop-blur-xl border-b border-white/[0.08]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Geometric PS Monogram Logo -->
                 <a href="#" class="flex items-center gap-3 group">
-                    <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#00d2ff]/20 to-[#10b981]/20 border border-[#00d2ff]/40 flex items-center justify-center shadow-lg shadow-[#00d2ff]/10 group-hover:border-[#00d2ff] transition-all">
-                        <svg class="w-5 h-5 text-[#00d2ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#38bdf8]/20 to-[#818cf8]/20 border border-[#38bdf8]/40 flex items-center justify-center shadow-lg shadow-[#38bdf8]/10 group-hover:border-[#38bdf8] transition-all">
+                        <svg class="w-5 h-5 text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
                             <path d="M9 15V9h3a2 2 0 0 1 0 4H9"></path>
                         </svg>
                     </div>
                     <div class="flex flex-col">
                         <span class="text-base sm:text-lg font-bold tracking-tight text-white leading-none">
-                            Piyush <span class="text-[#00d2ff]">Shakya</span>
+                            Piyush <span class="text-[#38bdf8]">Shakya</span>
                         </span>
                         <span class="text-[10px] font-mono text-slate-400 tracking-wider mt-0.5">DEV // AI &amp; ML</span>
                     </div>
@@ -212,23 +209,23 @@
 
                 <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
-                    <a href="#about" class="hover:text-[#00d2ff] transition-colors">About</a>
-                    <a href="#skills" class="hover:text-[#00d2ff] transition-colors">Tech Stack</a>
-                    <a href="#projects" class="hover:text-[#00d2ff] transition-colors">Projects</a>
-                    <a href="#education" class="hover:text-[#00d2ff] transition-colors">Education</a>
-                    <a href="#contact" class="hover:text-[#00d2ff] transition-colors">Contact</a>
+                    <a href="#about" class="hover:text-[#38bdf8] transition-colors">About</a>
+                    <a href="#skills" class="hover:text-[#38bdf8] transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-[#38bdf8] transition-colors">Projects</a>
+                    <a href="#education" class="hover:text-[#38bdf8] transition-colors">Education</a>
+                    <a href="#contact" class="hover:text-[#38bdf8] transition-colors">Contact</a>
                 </nav>
 
                 <!-- Right Actions: Command Palette Trigger + Mobile Menu -->
                 <div class="flex items-center gap-2.5">
-                    <button id="cmd-trigger-btn" type="button" aria-label="Open Command Palette" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0d121d] hover:bg-slate-800/90 border border-white/10 hover:border-[#00d2ff]/40 text-xs font-mono text-slate-300 transition-all shadow-inner">
-                        <svg class="w-3.5 h-3.5 text-[#00d2ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <button id="cmd-trigger-btn" type="button" aria-label="Open Command Palette" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800/90 border border-white/10 hover:border-[#38bdf8]/45 text-xs font-mono text-slate-300 transition-all shadow-inner">
+                        <svg class="w-3.5 h-3.5 text-[#38bdf8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         <span class="hidden sm:inline">Quick Jump</span>
-                        <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-white/5 border border-white/10 text-slate-400">Ctrl+K</kbd>
+                        <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-white/5 border border-white/10 text-slate-400">Ctrl + K</kbd>
                     </button>
 
                     <!-- Mobile Hamburger -->
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-[#0d121d] border border-white/10 text-slate-300 hover:text-white focus:outline-none">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-[#0f172a] border border-white/10 text-slate-300 hover:text-white focus:outline-none">
                         <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                         <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
@@ -237,137 +234,122 @@
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#090d16]/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5 space-y-1.5">
-            <a href="#about" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-[#00d2ff] hover:bg-white/5">01. About &amp; Profile</a>
-            <a href="#skills" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-[#00d2ff] hover:bg-white/5">02. Tech Stack Matrix</a>
-            <a href="#projects" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-[#00d2ff] hover:bg-white/5">03. Featured Projects</a>
-            <a href="#education" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-[#00d2ff] hover:bg-white/5">04. Education Timeline</a>
-            <a href="#contact" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#00d2ff] bg-[#00d2ff]/10 border border-[#00d2ff]/20">05. Get In Touch</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0a101f]/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5 space-y-1.5">
+            <a href="#about" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-[#38bdf8] hover:bg-white/5">01. About &amp; Profile</a>
+            <a href="#skills" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-[#38bdf8] hover:bg-white/5">02. Technical Skills</a>
+            <a href="#projects" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-[#38bdf8] hover:bg-white/5">03. Engineering Projects</a>
+            <a href="#education" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-[#38bdf8] hover:bg-white/5">04. Education</a>
+            <a href="#contact" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#38bdf8] bg-[#38bdf8]/10 border border-[#38bdf8]/20">05. Contact</a>
         </div>
     </header>
 
     <!-- Main Content Wrapper -->
     <main class="relative z-10">
 
-        <!-- 1. Split Hero Section with Live Interactive Developer Terminal -->
-        <section class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-7xl mx-auto">
+        <!-- 1. Hero Section with Subtle Particle Canvas & Interactive Terminal -->
+        <section id="hero-section" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <!-- Hero Particle-Network Canvas Background -->
+            <canvas id="neural-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+
+            <div class="relative z-10 max-w-7xl mx-auto">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                     
-                    <!-- Left Column: Intro, Typewriter, CTAs & Quick Stats -->
+                    <!-- Left Column: Intro, Typewriter, CTAs -->
                     <div class="lg:col-span-7 space-y-6">
-                        <!-- Pulsing Emerald Status Pill -->
-                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#10b981]/10 border border-[#10b981]/30 text-[#10b981] text-xs sm:text-sm font-mono">
+                        <!-- Pulsing Green Status Pill -->
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-mono">
                             <span class="relative flex h-2.5 w-2.5">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10b981]"></span>
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
                             </span>
                             Open to Software &amp; Python Developer Internships
                         </div>
 
-                        <!-- Bold Gradient Name -->
+                        <!-- Headline -->
                         <div class="space-y-2">
-                            <p class="text-sm sm:text-base font-mono text-slate-400">Hello World, I am</p>
                             <h1 class="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
-                                <span class="bg-gradient-to-r from-white via-[#00d2ff] to-[#10b981] bg-clip-text text-transparent">
-                                    Piyush Shakya
-                                </span>
+                                Hi, I'm <span class="bg-gradient-to-r from-[#38bdf8] via-[#818cf8] to-emerald-400 bg-clip-text text-transparent">Piyush Shakya</span>
                             </h1>
                         </div>
 
                         <!-- Multi-Role Typewriter -->
                         <div class="min-h-[2.25rem] sm:min-h-[2.75rem] flex items-center">
-                            <span class="text-[#00d2ff] font-mono mr-2.5 text-lg sm:text-xl">&gt;</span>
+                            <span class="text-[#38bdf8] font-mono mr-2.5 text-lg sm:text-xl">&gt;</span>
                             <p class="text-lg sm:text-2xl font-mono font-semibold text-slate-200">
                                 <span id="typed-role"></span><span class="typing-cursor"></span>
                             </p>
                         </div>
 
-                        <!-- Punchy Bio -->
+                        <!-- Intro Bio -->
                         <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
-                            Hands-on builder engineering practical full-stack web apps with <span class="text-slate-200 font-medium">Python &amp; Flask</span>, designing relational database schemas, and automating desktop workflows. Focused on clean architecture and shipping real software.
+                            2nd-year <span class="text-slate-200 font-medium">BCA (AI &amp; ML)</span> student at <span class="text-slate-200 font-medium">GNIM (CCSU)</span> focused on building practical <span class="text-[#38bdf8]">Python &amp; Flask</span> web applications, SQL-backed systems, and desktop automation tools.
                         </p>
 
                         <!-- Action Buttons -->
                         <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                            <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#00d2ff] to-[#0ea5e9] text-[#06080d] font-bold text-sm sm:text-base shadow-lg shadow-[#00d2ff]/25 hover:shadow-[#00d2ff]/40 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#818cf8] text-[#070b14] font-bold text-sm sm:text-base shadow-lg shadow-[#38bdf8]/25 hover:shadow-[#38bdf8]/40 hover:-translate-y-0.5 transition-all flex items-center gap-2">
                                 <span>Explore Projects</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
                             </a>
 
-                            <a href="https://github.com/piyushshakya-collab" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-[#0d121d]/90 hover:bg-slate-800/90 border border-white/12 hover:border-[#00d2ff]/50 text-slate-200 hover:text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <a href="https://github.com/piyushshakya-collab" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-[#0f172a]/90 hover:bg-slate-800/90 border border-white/12 hover:border-[#38bdf8]/50 text-slate-200 hover:text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                                <span>GitHub</span>
+                                <span>GitHub Profile</span>
                             </a>
 
-                            <a href="https://www.linkedin.com/in/piyush-shakya-71522841b" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-[#0d121d]/90 hover:bg-slate-800/90 border border-white/12 hover:border-[#00d2ff]/50 text-slate-200 hover:text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
-                                <svg class="w-5 h-5 text-[#00d2ff]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            <a href="https://www.linkedin.com/in/piyush-shakya-71522841b" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-[#0f172a]/90 hover:bg-slate-800/90 border border-white/12 hover:border-[#38bdf8]/50 text-slate-200 hover:text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                                <svg class="w-5 h-5 text-[#38bdf8]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
                                 <span>LinkedIn</span>
                             </a>
                         </div>
-
-                        <!-- Quick Stats Row -->
-                        <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-white/[0.08] max-w-xl">
-                            <div>
-                                <p class="text-lg sm:text-2xl font-bold text-white font-mono">2+ Core</p>
-                                <p class="text-xs text-slate-400">Software Projects</p>
-                            </div>
-                            <div>
-                                <p class="text-lg sm:text-2xl font-bold text-[#10b981] font-mono">Live Cloud</p>
-                                <p class="text-xs text-slate-400">Render &amp; GH Pages</p>
-                            </div>
-                            <div>
-                                <p class="text-lg sm:text-2xl font-bold text-[#00d2ff] font-mono">BCA</p>
-                                <p class="text-xs text-slate-400">AI &amp; ML Track</p>
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- Right Column: Interactive macOS Terminal Window -->
+                    <!-- Right Column: Interactive Live Terminal Widget -->
                     <div class="lg:col-span-5">
-                        <div class="spotlight-card rounded-2xl border border-white/12 shadow-2xl shadow-black/60 overflow-hidden bg-[#090d16]/95">
-                            <!-- macOS Window Title Bar -->
-                            <div class="flex items-center justify-between px-4 py-3 bg-[#0d121d] border-b border-white/[0.08]">
+                        <div class="spotlight-card rounded-2xl border border-white/12 shadow-2xl shadow-black/60 overflow-hidden bg-[#0a101f]/95">
+                            <!-- Terminal Title Bar -->
+                            <div class="flex items-center justify-between px-4 py-3 bg-[#0f172a] border-b border-white/[0.08]">
                                 <div class="flex items-center gap-2">
                                     <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
                                     <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
                                     <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
                                 </div>
-                                <span class="text-xs font-mono text-slate-400">piyush@gnim-dev: ~ (zsh)</span>
-                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#00d2ff]/10 text-[#00d2ff] border border-[#00d2ff]/20">INTERACTIVE</span>
+                                <span class="text-xs font-mono text-slate-400">piyush@gnim-dev:~$</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#38bdf8]/10 text-[#38bdf8] border border-[#38bdf8]/20">SHELL</span>
                             </div>
 
                             <!-- Terminal Output Body -->
                             <div id="terminal-output" class="p-4 h-72 sm:h-80 overflow-y-auto font-mono text-xs sm:text-[13px] leading-relaxed space-y-2.5 text-slate-300">
                                 <div class="text-slate-400">
-                                    Welcome to <span class="text-[#00d2ff] font-semibold">PiyushOS v2.6</span> — Interactive Developer Shell.
+                                    Welcome to <span class="text-[#38bdf8] font-semibold">PiyushOS Shell</span>.
                                 </div>
                                 <div class="text-slate-400">
-                                    Type <span class="text-[#10b981]">help</span> or click any command chip below to inspect profile data.
+                                    Type <span class="text-emerald-400">help</span> or click any command pill below to inspect profile details.
                                 </div>
                                 <div class="pt-1">
-                                    <span class="text-[#10b981]">piyush@gnim-dev</span>:<span class="text-[#00d2ff]">~$</span> <span class="text-white">whoami</span>
-                                    <div class="pl-3 mt-1 text-slate-300 border-l-2 border-[#00d2ff]/40">
+                                    <span class="text-emerald-400">piyush@gnim-dev:~$</span> <span class="text-white">about</span>
+                                    <div class="pl-3 mt-1 text-slate-300 border-l-2 border-[#38bdf8]/40">
                                         <span class="text-white font-semibold">Piyush Shakya</span> — BCA (AI &amp; ML) 2nd-Year Student @ GNIM (CCSU)<br>
-                                        Focus: Python, Flask Backend, SQL &amp; Desktop Automation
+                                        Stack: Python, Flask, SQLite/MySQL &amp; Desktop Automation
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Terminal Interactive Input Line -->
-                            <form id="terminal-form" class="px-4 py-2.5 bg-[#0b101b] border-t border-white/[0.08] flex items-center gap-2 font-mono text-xs sm:text-sm">
-                                <span class="text-[#10b981] shrink-0">piyush@gnim-dev:~$</span>
-                                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="type 'help', 'projects', 'skills'..." class="w-full bg-transparent text-white placeholder-slate-600 focus:outline-none">
+                            <!-- Terminal Keyboard Input Form -->
+                            <form id="terminal-form" class="px-4 py-2.5 bg-[#0c1324] border-t border-white/[0.08] flex items-center gap-2 font-mono text-xs sm:text-sm">
+                                <span class="text-emerald-400 shrink-0">piyush@gnim-dev:~$</span>
+                                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="type 'help', 'fintrack', 'skills'..." class="w-full bg-transparent text-white placeholder-slate-600 focus:outline-none">
                             </form>
 
-                            <!-- Quick Command Chips -->
-                            <div class="px-4 py-2.5 bg-[#080b12] border-t border-white/[0.06] flex flex-wrap items-center gap-1.5">
-                                <span class="text-[10px] font-mono text-slate-500 mr-1">RUN:</span>
-                                <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#00d2ff]/15 border border-white/10 hover:border-[#00d2ff]/40 text-[11px] font-mono text-slate-300 hover:text-[#00d2ff] transition-all">help</button>
-                                <button type="button" data-cmd="projects" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#00d2ff]/15 border border-white/10 hover:border-[#00d2ff]/40 text-[11px] font-mono text-slate-300 hover:text-[#00d2ff] transition-all">projects</button>
-                                <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#00d2ff]/15 border border-white/10 hover:border-[#00d2ff]/40 text-[11px] font-mono text-slate-300 hover:text-[#00d2ff] transition-all">skills</button>
-                                <button type="button" data-cmd="education" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#00d2ff]/15 border border-white/10 hover:border-[#00d2ff]/40 text-[11px] font-mono text-slate-300 hover:text-[#00d2ff] transition-all">education</button>
-                                <button type="button" data-cmd="contact" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#00d2ff]/15 border border-white/10 hover:border-[#00d2ff]/40 text-[11px] font-mono text-slate-300 hover:text-[#00d2ff] transition-all">contact</button>
+                            <!-- Clickable Command Pills -->
+                            <div class="px-4 py-2.5 bg-[#080d18] border-t border-white/[0.06] flex flex-wrap items-center gap-1.5">
+                                <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#38bdf8]/15 border border-white/10 hover:border-[#38bdf8]/40 text-[11px] font-mono text-slate-300 hover:text-[#38bdf8] transition-all">help</button>
+                                <button type="button" data-cmd="about" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#38bdf8]/15 border border-white/10 hover:border-[#38bdf8]/40 text-[11px] font-mono text-slate-300 hover:text-[#38bdf8] transition-all">about</button>
+                                <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#38bdf8]/15 border border-white/10 hover:border-[#38bdf8]/40 text-[11px] font-mono text-slate-300 hover:text-[#38bdf8] transition-all">skills</button>
+                                <button type="button" data-cmd="projects" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#38bdf8]/15 border border-white/10 hover:border-[#38bdf8]/40 text-[11px] font-mono text-slate-300 hover:text-[#38bdf8] transition-all">projects</button>
+                                <button type="button" data-cmd="fintrack" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#38bdf8]/15 border border-white/10 hover:border-[#38bdf8]/40 text-[11px] font-mono text-slate-300 hover:text-[#38bdf8] transition-all">fintrack</button>
+                                <button type="button" data-cmd="education" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#38bdf8]/15 border border-white/10 hover:border-[#38bdf8]/40 text-[11px] font-mono text-slate-300 hover:text-[#38bdf8] transition-all">education</button>
+                                <button type="button" data-cmd="contact" class="term-chip px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#38bdf8]/15 border border-white/10 hover:border-[#38bdf8]/40 text-[11px] font-mono text-slate-300 hover:text-[#38bdf8] transition-all">contact</button>
                                 <button type="button" data-cmd="clear" class="term-chip px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-[11px] font-mono text-rose-300 transition-all">clear</button>
                             </div>
                         </div>
@@ -377,76 +359,75 @@
             </div>
         </section>
 
-        <!-- 2. Bento-Grid About & Engineering Profile -->
+        <!-- 2. About Bento Grid -->
         <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
             <div class="max-w-7xl mx-auto reveal">
                 <div class="flex items-center gap-3 mb-10">
-                    <span class="text-[#00d2ff] font-mono text-sm font-bold">01.</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">About &amp; Engineering Profile</h2>
+                    <span class="text-[#38bdf8] font-mono text-sm font-bold">01.</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">About &amp; Builder Profile</h2>
                     <div class="h-px bg-white/10 flex-1 ml-4"></div>
                 </div>
 
-                <!-- Asymmetric Bento Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
                     
-                    <!-- Bento Card 1: Builder Philosophy (Large Left Span) -->
+                    <!-- Bento Card 1: Hands-On Engineering Philosophy -->
                     <div class="spotlight-card md:col-span-7 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
                         <div>
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#00d2ff]/10 border border-[#00d2ff]/25 text-[#00d2ff] text-xs font-mono mb-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#38bdf8]/10 border border-[#38bdf8]/25 text-[#38bdf8] text-xs font-mono mb-4">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                                Builder Philosophy
+                                Hands-On Builder Profile
                             </div>
                             <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">
-                                Turning Ideas into Deployed, Practical Software
+                                Designing Practical Backend &amp; Automation Systems
                             </h3>
                             <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-                                I believe the best way to master computer science is by building real systems end-to-end. Rather than stopping at textbook syntax, I focus on creating complete applications—from designing backend routes in <strong class="text-white">Python &amp; Flask</strong> and structuring relational tables in <strong class="text-white">SQLite/MySQL</strong> to deploying live on the cloud.
+                                I focus on learning software engineering by building complete, usable tools rather than stopping at theory. From structuring <strong class="text-white">Python &amp; Flask</strong> backend routes and relational <strong class="text-white">SQLite/MySQL</strong> tables to deploying live applications on <strong class="text-white">Render</strong>, I enjoy taking projects from idea to production.
                             </p>
                             <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-                                Whether it's helping users prevent overspending with daily budget limits in <em>FinTrack</em> or automating repetitive OS tasks via voice commands, I enjoy writing clean, maintainable code that solves everyday problems.
+                                Alongside web development, I build Python desktop automation workflows combining speech recognition, text-to-speech synthesis, and OS-level task control to streamline daily developer routines.
                             </p>
                         </div>
 
                         <div class="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-400">
-                            <span>LOC: Faridabad / Delhi NCR, India</span>
+                            <span>LOCATION: Delhi NCR, India</span>
                             <span>LANGUAGES: Hindi • English</span>
                         </div>
                     </div>
 
-                    <!-- Right Column Stack: Academic Track + Core Focus Areas -->
+                    <!-- Right Column Stack -->
                     <div class="md:col-span-5 flex flex-col gap-5">
-                        <!-- Bento Card 2: Academic Track -->
+                        <!-- Bento Card 2: AI & ML Track -->
                         <div class="spotlight-card rounded-2xl p-6">
                             <div class="flex items-center justify-between mb-3">
-                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#10b981]/10 border border-[#10b981]/25 text-[#10b981] text-xs font-mono">
-                                    Academic Track
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#818cf8]/15 border border-[#818cf8]/30 text-[#818cf8] text-xs font-mono">
+                                    AI &amp; ML Track
                                 </span>
                                 <span class="text-xs font-mono text-slate-400">2nd Year • Pursuing</span>
                             </div>
-                            <h3 class="text-lg font-bold text-white">BCA — Artificial Intelligence &amp; Machine Learning</h3>
+                            <h3 class="text-lg font-bold text-white">Bachelor of Computer Applications (BCA)</h3>
                             <p class="text-slate-300 text-sm mt-1">GNIM — GN Group of Institutions</p>
                             <p class="text-slate-400 text-xs mt-0.5">Chaudhary Charan Singh University (CCSU)</p>
                         </div>
 
-                        <!-- Bento Card 3: Core Focus Areas -->
+                        <!-- Bento Card 3: Core Technical Pillars -->
                         <div class="spotlight-card rounded-2xl p-6 flex-1">
-                            <h3 class="text-sm font-mono uppercase tracking-wider text-[#00d2ff] mb-4">Core Engineering Focus</h3>
+                            <h3 class="text-xs font-mono uppercase tracking-wider text-[#38bdf8] mb-4">Core Technical Pillars</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                                    <p class="text-sm font-semibold text-white">Backend Architecture</p>
-                                    <p class="text-xs text-slate-400 mt-0.5">Flask routing, auth &amp; server logic</p>
+                                    <p class="text-sm font-semibold text-white">Python &amp; Flask</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">Backend routing, auth &amp; business logic</p>
                                 </div>
                                 <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                                    <p class="text-sm font-semibold text-white">Relational Databases</p>
-                                    <p class="text-xs text-slate-400 mt-0.5">SQLite &amp; MySQL schema design</p>
+                                    <p class="text-sm font-semibold text-white">SQL Databases</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">SQLite &amp; MySQL relational schemas</p>
                                 </div>
                                 <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                                    <p class="text-sm font-semibold text-white">Data Visualization</p>
-                                    <p class="text-xs text-slate-400 mt-0.5">Chart.js analytics &amp; Pandas</p>
+                                    <p class="text-sm font-semibold text-white">Data &amp; Charts</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">Pandas, NumPy &amp; Chart.js analytics</p>
                                 </div>
                                 <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                                    <p class="text-sm font-semibold text-white">AI &amp; OS Automation</p>
-                                    <p class="text-xs text-slate-400 mt-0.5">Voice pipelines &amp; PyAutoGUI</p>
+                                    <p class="text-sm font-semibold text-white">Desktop Automation</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">Voice commands &amp; pyautogui scripts</p>
                                 </div>
                             </div>
                         </div>
@@ -456,260 +437,253 @@
             </div>
         </section>
 
-        <!-- 3. Filterable Interactive Tech Stack Matrix -->
+        <!-- 3. Filterable Technical Skills Matrix -->
         <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
             <div class="max-w-7xl mx-auto reveal">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
                     <div class="flex items-center gap-3">
-                        <span class="text-[#00d2ff] font-mono text-sm font-bold">02.</span>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Interactive Tech Stack Matrix</h2>
+                        <span class="text-[#38bdf8] font-mono text-sm font-bold">02.</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Technical Skills Matrix</h2>
                     </div>
 
-                    <!-- Filter Pills -->
+                    <!-- Filter Tabs -->
                     <div id="skill-filters" class="flex flex-wrap gap-2">
-                        <button type="button" data-filter="all" class="skill-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#00d2ff] text-[#06080d] transition-all">All Stack</button>
-                        <button type="button" data-filter="backend" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#0d121d] text-slate-300 border border-white/10 hover:border-[#00d2ff]/40 transition-all">Python &amp; Backend</button>
-                        <button type="button" data-filter="frontend" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#0d121d] text-slate-300 border border-white/10 hover:border-[#00d2ff]/40 transition-all">Frontend &amp; UI</button>
-                        <button type="button" data-filter="automation" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#0d121d] text-slate-300 border border-white/10 hover:border-[#00d2ff]/40 transition-all">Data &amp; Automation</button>
-                        <button type="button" data-filter="tools" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#0d121d] text-slate-300 border border-white/10 hover:border-[#00d2ff]/40 transition-all">Databases &amp; Tools</button>
+                        <button type="button" data-filter="all" class="skill-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#38bdf8] text-[#070b14] transition-all">All</button>
+                        <button type="button" data-filter="languages" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#0f172a] text-slate-300 border border-white/10 hover:border-[#38bdf8]/40 transition-all">Languages</button>
+                        <button type="button" data-filter="web-backend" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#0f172a] text-slate-300 border border-white/10 hover:border-[#38bdf8]/40 transition-all">Web &amp; Backend</button>
+                        <button type="button" data-filter="data-automation" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#0f172a] text-slate-300 border border-white/10 hover:border-[#38bdf8]/40 transition-all">Data &amp; Automation</button>
+                        <button type="button" data-filter="databases-tools" class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-[#0f172a] text-slate-300 border border-white/10 hover:border-[#38bdf8]/40 transition-all">Databases &amp; Tools</button>
                     </div>
                 </div>
 
-                <!-- 12 Skill Cards Grid -->
+                <!-- Strictly Specified Skills Grid -->
                 <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     
-                    <!-- 1. Python -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="backend">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-[#00d2ff]/10 border border-[#00d2ff]/25 flex items-center justify-center text-[#00d2ff]">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Backend</span>
+                    <!-- Languages: Python, SQL, C, Java -->
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="languages">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">Python</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#38bdf8]/10 text-[#38bdf8]">Language</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">Python</h3>
-                        <p class="text-xs text-slate-400 mt-1">Core Logic, Scripting &amp; Backend</p>
+                        <p class="text-xs text-slate-400">Backend web apps, scripting &amp; desktop automation</p>
                     </div>
 
-                    <!-- 2. Flask -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="backend">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/25 flex items-center justify-center text-[#10b981]">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Framework</span>
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="languages">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">SQL</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#38bdf8]/10 text-[#38bdf8]">Language</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">Flask</h3>
-                        <p class="text-xs text-slate-400 mt-1">Web Routing, Auth &amp; Server Logic</p>
+                        <p class="text-xs text-slate-400">Relational queries, joins, aggregation &amp; schema design</p>
                     </div>
 
-                    <!-- 3. SQLite & MySQL -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="tools">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Database</span>
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="languages">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">C</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#38bdf8]/10 text-[#38bdf8]">Language</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">SQLite &amp; MySQL</h3>
-                        <p class="text-xs text-slate-400 mt-1">Relational DB &amp; Queries</p>
+                        <p class="text-xs text-slate-400">Structured programming, pointers &amp; memory fundamentals</p>
                     </div>
 
-                    <!-- 4. HTML5 & CSS3 -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="frontend">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Frontend</span>
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="languages">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">Java</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#38bdf8]/10 text-[#38bdf8]">Language</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">HTML5 &amp; CSS3</h3>
-                        <p class="text-xs text-slate-400 mt-1">Responsive Modern Layouts</p>
+                        <p class="text-xs text-slate-400">Object-Oriented Programming (OOP) &amp; core algorithms</p>
                     </div>
 
-                    <!-- 5. JavaScript ES6+ -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="frontend">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/25 flex items-center justify-center text-yellow-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Frontend</span>
+                    <!-- Web & Backend: Flask, HTML5, CSS3, JavaScript, Chart.js -->
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="web-backend">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">Flask</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">Backend</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">JavaScript ES6+</h3>
-                        <p class="text-xs text-slate-400 mt-1">DOM &amp; Interactive UI</p>
+                        <p class="text-xs text-slate-400">Python web routing, authentication &amp; server-side logic</p>
                     </div>
 
-                    <!-- 6. Chart.js -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="frontend">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Visualization</span>
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="web-backend">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">HTML5 &amp; CSS3</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">Frontend</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">Chart.js</h3>
-                        <p class="text-xs text-slate-400 mt-1">Interactive Financial Analytics</p>
+                        <p class="text-xs text-slate-400">Semantic markup &amp; responsive modern layouts</p>
                     </div>
 
-                    <!-- 7. Pandas & NumPy -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="automation">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">AI &amp; Data</span>
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="web-backend">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">JavaScript</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">Frontend</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">Pandas &amp; NumPy</h3>
-                        <p class="text-xs text-slate-400 mt-1">Data Processing Foundations</p>
+                        <p class="text-xs text-slate-400">Interactive DOM manipulation &amp; client-side logic</p>
                     </div>
 
-                    <!-- 8. SpeechRecognition & pyttsx3 -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="automation">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/25 flex items-center justify-center text-purple-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Voice AI</span>
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="web-backend">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">Chart.js</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">Visualization</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">SpeechRecognition &amp; pyttsx3</h3>
-                        <p class="text-xs text-slate-400 mt-1">Voice I/O Pipelines</p>
+                        <p class="text-xs text-slate-400">Interactive expense &amp; category analytics dashboards</p>
                     </div>
 
-                    <!-- 9. PyAutoGUI -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="automation">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Automation</span>
+                    <!-- Data & Automation: Pandas, NumPy, SpeechRecognition, pyttsx3, pyautogui -->
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="data-automation">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">Pandas &amp; NumPy</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-300">Data &amp; AI</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">PyAutoGUI</h3>
-                        <p class="text-xs text-slate-400 mt-1">Windows &amp; VS Code Automation</p>
+                        <p class="text-xs text-slate-400">Tabular data manipulation &amp; numerical array processing</p>
                     </div>
 
-                    <!-- 10. C & Java -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="backend">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-center text-rose-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Core CS</span>
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="data-automation">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">SpeechRecognition</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-300">Voice AI</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">C &amp; Java</h3>
-                        <p class="text-xs text-slate-400 mt-1">OOP &amp; Core Programming</p>
+                        <p class="text-xs text-slate-400">Real-time microphone audio capture &amp; speech-to-text</p>
                     </div>
 
-                    <!-- 11. Git & GitHub -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="tools">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/25 flex items-center justify-center text-orange-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Workflow</span>
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="data-automation">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">pyttsx3</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-300">Voice AI</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">Git &amp; GitHub</h3>
-                        <p class="text-xs text-slate-400 mt-1">Version Control &amp; CI/Pages</p>
+                        <p class="text-xs text-slate-400">Offline Python text-to-speech voice synthesis responses</p>
                     </div>
 
-                    <!-- 12. VS Code & Linux -->
-                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="tools">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/25 flex items-center justify-center text-teal-400">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-                            </div>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">Environment</span>
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="data-automation">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">pyautogui</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-300">Automation</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">VS Code &amp; Linux</h3>
-                        <p class="text-xs text-slate-400 mt-1">Dev Environment &amp; CLI</p>
+                        <p class="text-xs text-slate-400">Windows OS GUI automation &amp; VS Code workflow control</p>
+                    </div>
+
+                    <!-- Databases & Tools: SQLite, MySQL, Git & GitHub, VS Code, Render & GitHub Pages -->
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="databases-tools">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">SQLite &amp; MySQL</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300">Databases</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Persistent relational storage for full-stack web apps</p>
+                    </div>
+
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="databases-tools">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">Git &amp; GitHub</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300">Version Control</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Source control, repository management &amp; collaboration</p>
+                    </div>
+
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="databases-tools">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">Visual Studio Code</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300">Dev Tool</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Primary IDE for Python debugging, Git &amp; web development</p>
+                    </div>
+
+                    <div class="spotlight-card skill-card rounded-2xl p-5" data-category="databases-tools">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-white">Render &amp; GitHub Pages</h3>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300">Deployment</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Cloud hosting for Flask apps and static web deployments</p>
                     </div>
 
                 </div>
             </div>
         </section>
 
-        <!-- 4. Featured Projects with 3D Tilt & System Architecture Modal -->
+        <!-- 4. Featured Engineering Projects — STRICTLY 2 PROJECTS ONLY -->
         <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
             <div class="max-w-7xl mx-auto reveal">
                 <div class="flex items-center gap-3 mb-10">
-                    <span class="text-[#00d2ff] font-mono text-sm font-bold">03.</span>
+                    <span class="text-[#38bdf8] font-mono text-sm font-bold">03.</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Featured Engineering Projects</h2>
                     <div class="h-px bg-white/10 flex-1 ml-4"></div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Balanced 2-Column Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
                     
-                    <!-- Project 1: FinTrack -->
-                    <article class="spotlight-card tilt-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <!-- Project 01: FinTrack -->
+                    <article class="spotlight-card tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
                         <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/35">
-                                    ● LIVE ON RENDER
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/35">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    LIVE ON RENDER
                                 </span>
-                                <a href="https://github.com/piyushshakya-collab/personal-finance-tracker" target="_blank" rel="noopener noreferrer" aria-label="FinTrack GitHub" class="text-slate-400 hover:text-[#00d2ff] transition-colors">
+                                <a href="https://github.com/piyushshakya-collab/personal-finance-tracker" target="_blank" rel="noopener noreferrer" aria-label="FinTrack GitHub Source" class="text-slate-400 hover:text-[#38bdf8] transition-colors">
                                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
                                 </a>
                             </div>
 
-                            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">FinTrack — Personal Finance &amp; Expense Tracker</h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-3">
-                                Full-stack personal finance web application with secure login authentication, income/expense logging, automated daily spending limit analyzer that warns users before overspending, and interactive Chart.js category visualizations.
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">FinTrack — Personal Finance &amp; Expense Tracker</h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                                Full-stack personal finance web application built with Python, Flask, SQLite, and Chart.js featuring secure login, interactive category expense analytics, a daily spending limiter that warns before exceeding daily budget thresholds, and TSV data export.
                             </p>
-                            <p class="text-xs font-mono text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-1.5 mb-5">
-                                ⓘ Hosted on Render free tier (~20-30s cold start on first visit)
+                            <p class="text-xs font-mono text-slate-400 bg-white/[0.03] border border-white/[0.07] rounded-lg px-3 py-1.5 mb-5">
+                                ⓘ Hosted on Render free tier (~20–30s cold start on first request)
                             </p>
                         </div>
 
                         <div>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">Python</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">Flask</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">SQLite</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">Chart.js</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">HTML5/CSS3</span>
+                            <div class="flex flex-wrap gap-1.5 mb-6">
+                                <span class="px-2.5 py-1 rounded-md bg-[#38bdf8]/10 text-[#38bdf8] text-xs font-mono">Python</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#38bdf8]/10 text-[#38bdf8] text-xs font-mono">Flask</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#38bdf8]/10 text-[#38bdf8] text-xs font-mono">SQLite</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#38bdf8]/10 text-[#38bdf8] text-xs font-mono">Chart.js</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#38bdf8]/10 text-[#38bdf8] text-xs font-mono">HTML5/CSS3</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#38bdf8]/10 text-[#38bdf8] text-xs font-mono">Render</span>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
-                                <button type="button" data-project="fintrack" class="open-arch-btn flex-1 min-w-[180px] py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-[#00d2ff]/15 text-white hover:text-[#00d2ff] border border-white/12 hover:border-[#00d2ff]/40 font-semibold text-xs transition-all">
-                                    View Architecture &amp; Details
+                                <button type="button" data-project="fintrack" class="open-arch-btn flex-1 min-w-[165px] py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-[#38bdf8]/15 text-white hover:text-[#38bdf8] border border-white/12 hover:border-[#38bdf8]/40 font-semibold text-xs transition-all">
+                                    System Architecture
                                 </button>
-                                <a href="https://personal-finance-tracker-1jgf.onrender.com/login" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-[#00d2ff] hover:bg-[#38bdf8] text-[#06080d] font-bold text-xs transition-colors">
+                                <a href="https://personal-finance-tracker-1jgf.onrender.com/login" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-[#38bdf8] hover:bg-sky-300 text-[#070b14] font-bold text-xs transition-colors">
                                     Live Demo ↗
                                 </a>
                                 <a href="https://github.com/piyushshakya-collab/personal-finance-tracker" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-white/10 transition-colors">
-                                    GitHub
+                                    GitHub Source
                                 </a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Project 2: Voice-Controlled Desktop AI Assistant -->
-                    <article class="spotlight-card tilt-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <!-- Project 02: Voice-Controlled Desktop AI Assistant -->
+                    <article class="spotlight-card tilt-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
                         <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/35">
-                                    ◐ IN PROGRESS — NOT YET LIVE
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/35">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    IN PROGRESS • LOCAL BUILD
                                 </span>
-                                <a href="https://github.com/piyushshakya-collab" target="_blank" rel="noopener noreferrer" aria-label="Piyush GitHub" class="text-slate-400 hover:text-[#00d2ff] transition-colors">
+                                <a href="https://github.com/piyushshakya-collab" target="_blank" rel="noopener noreferrer" aria-label="Piyush GitHub Profile" class="text-slate-400 hover:text-[#38bdf8] transition-colors">
                                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
                                 </a>
                             </div>
 
-                            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Voice-Controlled Desktop AI Assistant</h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
-                                Python-powered voice desktop assistant designed to automate Windows tasks, control Visual Studio Code workflows, launch apps, and interact naturally using speech recognition and text-to-speech synthesis. Currently in active development (not deployed live yet).
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Voice-Controlled Desktop AI Assistant</h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+                                Python-based hands-free desktop assistant that listens to real-time voice commands to automate Windows OS operations, launch workflows, and assist inside Visual Studio Code with natural speech synthesis responses. Currently under active local development (not yet live).
                             </p>
                         </div>
 
                         <div>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">Python</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">SpeechRecognition</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">pyttsx3</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">PyAutoGUI</span>
+                            <div class="flex flex-wrap gap-1.5 mb-6">
+                                <span class="px-2.5 py-1 rounded-md bg-[#818cf8]/15 text-[#818cf8] text-xs font-mono">Python</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#818cf8]/15 text-[#818cf8] text-xs font-mono">SpeechRecognition</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#818cf8]/15 text-[#818cf8] text-xs font-mono">pyttsx3</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#818cf8]/15 text-[#818cf8] text-xs font-mono">pyautogui</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#818cf8]/15 text-[#818cf8] text-xs font-mono">OS Automation</span>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
-                                <button type="button" data-project="assistant" class="open-arch-btn flex-1 py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-[#00d2ff]/15 text-white hover:text-[#00d2ff] border border-white/12 hover:border-[#00d2ff]/40 font-semibold text-xs transition-all">
-                                    View Architecture &amp; Details
+                                <button type="button" data-project="assistant" class="open-arch-btn flex-1 min-w-[165px] py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-[#38bdf8]/15 text-white hover:text-[#38bdf8] border border-white/12 hover:border-[#38bdf8]/40 font-semibold text-xs transition-all">
+                                    System Architecture
                                 </button>
                                 <a href="https://github.com/piyushshakya-collab" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-white/10 transition-colors">
                                     GitHub Profile ↗
@@ -718,97 +692,27 @@
                         </div>
                     </article>
 
-                    <!-- Project 3: ScamShield -->
-                    <article class="spotlight-card tilt-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-4">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/15 text-purple-300 border border-purple-500/35">
-                                    ★ STARTUP CONCEPT
-                                </span>
-                                <span class="text-xs font-mono text-slate-400">GNIM Pitch</span>
-                            </div>
-
-                            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">ScamShield — Fraud Detection Startup Pitch</h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
-                                Collaborative fraud-detection startup concept presented at the GN Group of Institutes competition, focused on real-time digital scam awareness, suspicious link/pattern analysis, and user verification workflows.
-                            </p>
-                        </div>
-
-                        <div>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-300 text-xs font-mono">AI Risk Concept</span>
-                                <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-300 text-xs font-mono">Product Strategy</span>
-                                <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-300 text-xs font-mono">Fraud Prevention</span>
-                            </div>
-
-                            <div class="flex items-center gap-2.5 pt-4 border-t border-white/10">
-                                <button type="button" data-project="scamshield" class="open-arch-btn w-full py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-[#00d2ff]/15 text-white hover:text-[#00d2ff] border border-white/12 hover:border-[#00d2ff]/40 font-semibold text-xs transition-all">
-                                    View Architecture &amp; Details
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 4: Personal Developer Portfolio -->
-                    <article class="spotlight-card tilt-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/35">
-                                    ● LIVE ON GITHUB PAGES
-                                </span>
-                                <a href="https://github.com/piyushshakya-collab/piyushshakya-collab.github.io" target="_blank" rel="noopener noreferrer" aria-label="Portfolio GitHub Repo" class="text-slate-400 hover:text-[#00d2ff] transition-colors">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                                </a>
-                            </div>
-
-                            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Personal Developer Portfolio</h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
-                                Custom single-page interactive developer portfolio featuring HTML5 Canvas particle animations, live terminal emulator, Ctrl+K command palette, spotlight bento cards, and zero external image dependencies.
-                            </p>
-                        </div>
-
-                        <div>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">HTML5 Canvas</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">Tailwind CSS</span>
-                                <span class="px-2.5 py-1 rounded-md bg-[#00d2ff]/10 text-[#00d2ff] text-xs font-mono">Vanilla JS ES6+</span>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
-                                <button type="button" data-project="portfolio" class="open-arch-btn flex-1 min-w-[180px] py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-[#00d2ff]/15 text-white hover:text-[#00d2ff] border border-white/12 hover:border-[#00d2ff]/40 font-semibold text-xs transition-all">
-                                    View Architecture &amp; Details
-                                </button>
-                                <a href="https://piyushshakya-collab.github.io" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-[#10b981] hover:bg-emerald-400 text-[#06080d] font-bold text-xs transition-colors">
-                                    Live Site ↗
-                                </a>
-                                <a href="https://github.com/piyushshakya-collab/piyushshakya-collab.github.io" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-white/10 transition-colors">
-                                    Repo
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
                 </div>
             </div>
         </section>
 
-        <!-- 5. Education & Milestones Timeline -->
+        <!-- 5. Education Timeline -->
         <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
             <div class="max-w-5xl mx-auto reveal">
                 <div class="flex items-center gap-3 mb-12">
-                    <span class="text-[#00d2ff] font-mono text-sm font-bold">04.</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Education &amp; Milestones Timeline</h2>
+                    <span class="text-[#38bdf8] font-mono text-sm font-bold">04.</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Education &amp; Academic Background</h2>
                     <div class="h-px bg-white/10 flex-1 ml-4"></div>
                 </div>
 
-                <div class="relative border-l-2 border-[#00d2ff]/35 ml-3 sm:ml-6 space-y-8">
+                <div class="relative border-l-2 border-[#38bdf8]/35 ml-3 sm:ml-6 space-y-8">
                     
                     <!-- Milestone 1 -->
                     <div class="relative pl-7 sm:pl-10">
-                        <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#00d2ff] shadow-[0_0_12px_#00d2ff] ring-4 ring-[#06080d]"></span>
+                        <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#38bdf8] shadow-[0_0_12px_#38bdf8] ring-4 ring-[#070b14]"></span>
                         <div class="spotlight-card rounded-2xl p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <span class="px-3 py-1 rounded-full bg-[#00d2ff]/15 border border-[#00d2ff]/30 text-[#00d2ff] text-xs font-mono font-semibold">
+                                <span class="px-3 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-[#38bdf8] text-xs font-mono font-semibold">
                                     Pursuing • 2nd Year
                                 </span>
                                 <span class="text-xs font-mono text-slate-400">Undergraduate Degree</span>
@@ -820,7 +724,7 @@
 
                     <!-- Milestone 2 -->
                     <div class="relative pl-7 sm:pl-10">
-                        <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#10b981] ring-4 ring-[#06080d]"></span>
+                        <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#818cf8] ring-4 ring-[#070b14]"></span>
                         <div class="spotlight-card rounded-2xl p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-mono">
@@ -828,14 +732,14 @@
                                 </span>
                                 <span class="text-xs font-mono text-slate-400">Class XII</span>
                             </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white">Senior Secondary Education (Class XII — Humanities Stream)</h3>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Senior Secondary Education — Class XII (Humanities Stream)</h3>
                             <p class="text-slate-300 text-sm sm:text-base mt-1">Government Boys Senior Secondary School No. 2</p>
                         </div>
                     </div>
 
                     <!-- Milestone 3 -->
                     <div class="relative pl-7 sm:pl-10">
-                        <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-[#06080d]"></span>
+                        <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-[#070b14]"></span>
                         <div class="spotlight-card rounded-2xl p-6">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-mono">
@@ -843,7 +747,7 @@
                                 </span>
                                 <span class="text-xs font-mono text-slate-400">Class X</span>
                             </div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white">Secondary Education (Class X)</h3>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Secondary Education — Class X</h3>
                             <p class="text-slate-300 text-sm sm:text-base mt-1">Government Boys Senior Secondary School No. 2</p>
                         </div>
                     </div>
@@ -852,88 +756,88 @@
             </div>
         </section>
 
-        <!-- 6. Interactive Contact Section -->
+        <!-- 6. Contact Section -->
         <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
             <div class="max-w-6xl mx-auto reveal">
                 <div class="flex items-center gap-3 mb-10">
-                    <span class="text-[#00d2ff] font-mono text-sm font-bold">05.</span>
+                    <span class="text-[#38bdf8] font-mono text-sm font-bold">05.</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Get In Touch</h2>
                     <div class="h-px bg-white/10 flex-1 ml-4"></div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     
-                    <!-- Left: Direct One-Click Copy Cards & Social Links -->
+                    <!-- Direct One-Click Copy Cards & Social Links -->
                     <div class="lg:col-span-5 space-y-4">
                         <div class="spotlight-card rounded-2xl p-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Let's Build Something Together</h3>
+                            <h3 class="text-xl font-bold text-white mb-2">Let's Connect</h3>
                             <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Actively looking for Software Development, Python, and Flask internship opportunities. Click to copy my contact info directly or drop a message.
+                                Actively open to Software Development, Python, and Flask internship roles. Click below to copy my contact info directly or send an email.
                             </p>
 
                             <div class="space-y-3">
                                 <!-- Email Copy Card -->
-                                <div class="p-3.5 rounded-xl bg-[#06080d]/90 border border-white/10 flex items-center justify-between gap-3">
+                                <div class="p-3.5 rounded-xl bg-[#070b14]/90 border border-white/10 flex items-center justify-between gap-3">
                                     <div class="min-w-0">
                                         <p class="text-[11px] font-mono text-slate-400">EMAIL ADDRESS</p>
                                         <p class="text-sm font-semibold text-white truncate">piyushshakyavip@gmail.com</p>
                                     </div>
-                                    <button type="button" data-copy="piyushshakyavip@gmail.com" data-label="Email" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-[#00d2ff]/15 hover:bg-[#00d2ff] text-[#00d2ff] hover:text-[#06080d] border border-[#00d2ff]/30 text-xs font-mono font-semibold transition-all">
+                                    <button type="button" data-copy="piyushshakyavip@gmail.com" data-label="Email" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-[#38bdf8]/15 hover:bg-[#38bdf8] text-[#38bdf8] hover:text-[#070b14] border border-[#38bdf8]/30 text-xs font-mono font-semibold transition-all">
                                         Copy
                                     </button>
                                 </div>
 
                                 <!-- Phone Copy Card -->
-                                <div class="p-3.5 rounded-xl bg-[#06080d]/90 border border-white/10 flex items-center justify-between gap-3">
+                                <div class="p-3.5 rounded-xl bg-[#070b14]/90 border border-white/10 flex items-center justify-between gap-3">
                                     <div class="min-w-0">
-                                        <p class="text-[11px] font-mono text-slate-400">PHONE / WHATSAPP</p>
+                                        <p class="text-[11px] font-mono text-slate-400">PHONE</p>
                                         <p class="text-sm font-semibold text-white">+91 8076306206</p>
                                     </div>
-                                    <button type="button" data-copy="+91 8076306206" data-label="Phone number" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-[#10b981]/15 hover:bg-[#10b981] text-[#10b981] hover:text-[#06080d] border border-[#10b981]/30 text-xs font-mono font-semibold transition-all">
+                                    <button type="button" data-copy="+91 8076306206" data-label="Phone number" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-[#818cf8]/15 hover:bg-[#818cf8] text-[#818cf8] hover:text-[#070b14] border border-[#818cf8]/30 text-xs font-mono font-semibold transition-all">
                                         Copy
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- Social Buttons -->
+                            <!-- Direct Links -->
                             <div class="grid grid-cols-2 gap-3 mt-5 pt-5 border-t border-white/10">
-                                <a href="https://github.com/piyushshakya-collab" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-center text-xs font-mono font-semibold text-slate-200 hover:text-[#00d2ff] transition-all">
-                                    GitHub Profile ↗
+                                <a href="https://github.com/piyushshakya-collab" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-center text-xs font-mono font-semibold text-slate-200 hover:text-[#38bdf8] transition-all">
+                                    GitHub ↗
                                 </a>
-                                <a href="https://www.linkedin.com/in/piyush-shakya-71522841b" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-center text-xs font-mono font-semibold text-slate-200 hover:text-[#00d2ff] transition-all">
-                                    LinkedIn Profile ↗
+                                <a href="https://www.linkedin.com/in/piyush-shakya-71522841b" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-center text-xs font-mono font-semibold text-slate-200 hover:text-[#38bdf8] transition-all">
+                                    LinkedIn ↗
                                 </a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right: Quick Mailto Message Composer -->
+                    <!-- Quick Mailto Message Composer -->
                     <div class="lg:col-span-7">
                         <div class="spotlight-card rounded-2xl p-6 sm:p-8">
                             <div class="flex items-center justify-between mb-5">
-                                <h3 class="text-lg font-bold text-white">Quick Message Composer</h3>
-                                <span class="text-xs font-mono text-[#10b981]">Opens Default Mail Client</span>
+                                <h3 class="text-lg font-bold text-white">Send a Quick Message</h3>
+                                <span class="text-xs font-mono text-slate-400">Direct Email Client</span>
                             </div>
 
                             <form id="contact-form" class="space-y-4">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="sender-name" class="block text-xs font-mono text-slate-400 mb-1.5">YOUR NAME</label>
-                                        <input id="sender-name" type="text" required placeholder="e.g. Ananya Sharma" class="w-full px-4 py-2.5 rounded-xl bg-[#06080d]/90 border border-white/10 focus:border-[#00d2ff] text-sm text-white placeholder-slate-600 focus:outline-none transition-colors">
+                                        <input id="sender-name" type="text" required placeholder="e.g. Rahul Verma" class="w-full px-4 py-2.5 rounded-xl bg-[#070b14]/90 border border-white/10 focus:border-[#38bdf8] text-sm text-white placeholder-slate-600 focus:outline-none transition-colors">
                                     </div>
                                     <div>
                                         <label for="sender-subject" class="block text-xs font-mono text-slate-400 mb-1.5">SUBJECT</label>
-                                        <input id="sender-subject" type="text" required placeholder="e.g. Python Internship Opportunity" class="w-full px-4 py-2.5 rounded-xl bg-[#06080d]/90 border border-white/10 focus:border-[#00d2ff] text-sm text-white placeholder-slate-600 focus:outline-none transition-colors">
+                                        <input id="sender-subject" type="text" required placeholder="e.g. Python Developer Internship" class="w-full px-4 py-2.5 rounded-xl bg-[#070b14]/90 border border-white/10 focus:border-[#38bdf8] text-sm text-white placeholder-slate-600 focus:outline-none transition-colors">
                                     </div>
                                 </div>
 
                                 <div>
                                     <label for="sender-message" class="block text-xs font-mono text-slate-400 mb-1.5">MESSAGE</label>
-                                    <textarea id="sender-message" rows="4" required placeholder="Hi Piyush, I reviewed your FinTrack project and would love to connect..." class="w-full px-4 py-2.5 rounded-xl bg-[#06080d]/90 border border-white/10 focus:border-[#00d2ff] text-sm text-white placeholder-slate-600 focus:outline-none transition-colors resize-none"></textarea>
+                                    <textarea id="sender-message" rows="4" required placeholder="Hi Piyush, I checked out your FinTrack app and would love to discuss an opportunity..." class="w-full px-4 py-2.5 rounded-xl bg-[#070b14]/90 border border-white/10 focus:border-[#38bdf8] text-sm text-white placeholder-slate-600 focus:outline-none transition-colors resize-none"></textarea>
                                 </div>
 
-                                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#00d2ff] to-[#10b981] text-[#06080d] font-bold text-sm shadow-lg shadow-[#00d2ff]/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
-                                    <span>Compose &amp; Send Email</span>
+                                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#818cf8] text-[#070b14] font-bold text-sm shadow-lg shadow-[#38bdf8]/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                                    <span>Open in Email Client</span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                                 </button>
                             </form>
@@ -944,27 +848,64 @@
             </div>
         </section>
 
+        <!-- 7. Distinct Site Colophon & Portfolio Architecture Strip (Visually Separate from Projects) -->
+        <aside aria-label="Site Colophon and Portfolio Architecture" class="py-8 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] bg-[#090e1a]/80">
+            <div class="max-w-7xl mx-auto">
+                <div class="rounded-xl border border-dashed border-white/15 bg-[#0f172a]/50 px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    
+                    <!-- Left: Clear Colophon Explanation -->
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-[11px] font-mono uppercase tracking-widest text-[#818cf8] font-semibold">
+                                SITE COLOPHON // ABOUT THIS PORTFOLIO
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10px] font-mono">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                Live Site • piyushshakya-collab.github.io
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            You are currently viewing Piyush Shakya's personal portfolio website — engineered as a lightweight, zero-bloat single-file frontend and hosted on <span class="text-slate-200 font-medium">GitHub Pages</span>.
+                        </p>
+                    </div>
+
+                    <!-- Right: Monospace Technical Badges + Source Link -->
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[11px] font-mono text-slate-300">HTML5</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[11px] font-mono text-slate-300">CSS3</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[11px] font-mono text-slate-300">Vanilla JS</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[11px] font-mono text-slate-300">HTML5 Canvas</span>
+                        <a href="https://github.com/piyushshakya-collab/piyushshakya-collab.github.io" target="_blank" rel="noopener noreferrer" class="ml-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#38bdf8]/10 hover:bg-[#38bdf8]/20 border border-[#38bdf8]/30 text-[11px] font-mono text-[#38bdf8] transition-colors">
+                            <span>Page Source</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </aside>
+
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 py-8 px-4 sm:px-6 lg:px-8 border-t border-white/[0.08] bg-[#06080d]/90">
+    <footer class="relative z-10 py-6 px-4 sm:px-6 lg:px-8 border-t border-white/[0.08] bg-[#070b14]">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
-            <p>© <span id="current-year"></span> <span class="text-white font-semibold">Piyush Shakya</span>. Engineered with HTML5 Canvas, Tailwind &amp; Vanilla JS.</p>
+            <p>© <span id="current-year"></span> <span class="text-white font-semibold">Piyush Shakya</span>. All rights reserved.</p>
             <div class="flex items-center gap-5">
-                <a href="https://personal-finance-tracker-1jgf.onrender.com/login" target="_blank" rel="noopener noreferrer" class="hover:text-[#10b981] transition-colors">FinTrack Live</a>
-                <a href="https://github.com/piyushshakya-collab" target="_blank" rel="noopener noreferrer" class="hover:text-[#00d2ff] transition-colors">GitHub</a>
-                <a href="https://www.linkedin.com/in/piyush-shakya-71522841b" target="_blank" rel="noopener noreferrer" class="hover:text-[#00d2ff] transition-colors">LinkedIn</a>
+                <a href="https://personal-finance-tracker-1jgf.onrender.com/login" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">FinTrack Live</a>
+                <a href="https://github.com/piyushshakya-collab" target="_blank" rel="noopener noreferrer" class="hover:text-[#38bdf8] transition-colors">GitHub</a>
+                <a href="https://www.linkedin.com/in/piyush-shakya-71522841b" target="_blank" rel="noopener noreferrer" class="hover:text-[#38bdf8] transition-colors">LinkedIn</a>
             </div>
         </div>
     </footer>
 
-    <!-- System Architecture & Details Modal -->
+    <!-- System Architecture Modal -->
     <div id="arch-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-        <div class="relative w-full max-w-2xl rounded-2xl bg-[#0d121d] border border-[#00d2ff]/30 shadow-2xl shadow-black overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+        <div class="relative w-full max-w-2xl rounded-2xl bg-[#0f172a] border border-[#38bdf8]/30 shadow-2xl shadow-black overflow-hidden">
             <!-- Modal Header -->
-            <div class="flex items-center justify-between px-6 py-4 bg-[#090d16] border-b border-white/10">
+            <div class="flex items-center justify-between px-6 py-4 bg-[#0a101f] border-b border-white/10">
                 <div>
-                    <span id="modal-badge" class="text-[11px] font-mono font-bold text-[#00d2ff] uppercase tracking-wider">SYSTEM ARCHITECTURE</span>
+                    <span id="modal-badge" class="text-[11px] font-mono font-bold text-[#38bdf8] uppercase tracking-wider">SYSTEM ARCHITECTURE</span>
                     <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-white mt-0.5">Project Title</h3>
                 </div>
                 <button id="close-arch-modal" type="button" aria-label="Close Modal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
@@ -976,15 +917,15 @@
             <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
                 <!-- Architecture Flow Diagram -->
                 <div>
-                    <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Data &amp; Execution Pipeline</p>
-                    <div id="modal-flow" class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 p-4 rounded-xl bg-[#06080d] border border-white/10">
+                    <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">System Execution Pipeline</p>
+                    <div id="modal-flow" class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 p-4 rounded-xl bg-[#070b14] border border-white/10">
                         <!-- Injected dynamically -->
                     </div>
                 </div>
 
-                <!-- Deep Dive Highlights -->
+                <!-- Engineering Highlights -->
                 <div>
-                    <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">Engineering Highlights</p>
+                    <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">Key Implementation Details</p>
                     <ul id="modal-highlights" class="space-y-2 text-sm text-slate-300">
                         <!-- Injected dynamically -->
                     </ul>
@@ -1000,10 +941,10 @@
 
     <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
     <div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 sm:pt-28 p-4 bg-black/75 backdrop-blur-sm">
-        <div class="w-full max-w-lg rounded-2xl bg-[#0d121d] border border-[#00d2ff]/35 shadow-2xl overflow-hidden">
+        <div class="w-full max-w-lg rounded-2xl bg-[#0f172a] border border-[#38bdf8]/35 shadow-2xl overflow-hidden">
             <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
-                <svg class="w-4 h-4 text-[#00d2ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                <input id="cmd-search-input" type="text" autocomplete="off" placeholder="Search sections, FinTrack live, GitHub, copy email..." class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none font-mono">
+                <svg class="w-4 h-4 text-[#38bdf8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <input id="cmd-search-input" type="text" autocomplete="off" placeholder="Jump to section, FinTrack Live, GitHub, copy email..." class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none font-mono">
                 <button id="close-cmd-modal" type="button" class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 hover:text-white">ESC</button>
             </div>
             <div id="cmd-results" class="max-h-72 overflow-y-auto p-2 space-y-1">
@@ -1014,8 +955,8 @@
 
     <!-- Floating Toast Notification -->
     <div id="toast-notification" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0d121d] border border-[#10b981]/50 shadow-xl shadow-black/60 text-sm font-mono text-white">
-            <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0f172a] border border-emerald-500/50 shadow-xl shadow-black/60 text-sm font-mono text-white">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span id="toast-message">Copied to clipboard!</span>
         </div>
     </div>
@@ -1023,12 +964,10 @@
     <!-- Hidden Input for Clipboard Copy Fallback -->
     <input type="text" id="clipboard-helper" class="sr-only" readonly>
 
-    <!-- All Interactive Scripts -->
+    <!-- Interactive JavaScript -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // ---------------------------------------------------------
             // 1. Dynamic Year & Top Scroll Progress Bar
-            // ---------------------------------------------------------
             document.getElementById('current-year').textContent = new Date().getFullYear();
 
             const scrollProgress = document.getElementById('scroll-progress');
@@ -1039,26 +978,26 @@
                 scrollProgress.style.width = `${progress}%`;
             }, { passive: true });
 
-            // ---------------------------------------------------------
-            // 2. Interactive Canvas Neural / Particle Network
-            // ---------------------------------------------------------
+            // 2. Hero Particle-Network Canvas Background
+            const heroSection = document.getElementById('hero-section');
             const canvas = document.getElementById('neural-canvas');
             const ctx = canvas.getContext('2d');
             let particles = [];
-            let mouse = { x: null, y: null, radius: 140 };
+            let mouse = { x: null, y: null, radius: 130 };
 
             function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
+                canvas.width = heroSection.offsetWidth;
+                canvas.height = heroSection.offsetHeight;
                 initParticles();
             }
 
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
+            heroSection.addEventListener('mousemove', (e) => {
+                const rect = heroSection.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
             }, { passive: true });
 
-            window.addEventListener('mouseout', () => {
+            heroSection.addEventListener('mouseleave', () => {
                 mouse.x = null;
                 mouse.y = null;
             });
@@ -1082,24 +1021,24 @@
                         const dx = mouse.x - this.x;
                         const dy = mouse.y - this.y;
                         const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < mouse.radius) {
+                        if (dist < mouse.radius && dist > 0) {
                             const force = (mouse.radius - dist) / mouse.radius;
-                            this.x -= (dx / dist) * force * 0.8;
-                            this.y -= (dy / dist) * force * 0.8;
+                            this.x -= (dx / dist) * force * 0.7;
+                            this.y -= (dy / dist) * force * 0.7;
                         }
                     }
                 }
                 draw() {
                     ctx.beginPath();
                     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(0, 210, 255, 0.55)';
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
                     ctx.fill();
                 }
             }
 
             function initParticles() {
                 particles = [];
-                const count = Math.min(Math.floor((canvas.width * canvas.height) / 19000), 65);
+                const count = Math.min(Math.floor((canvas.width * canvas.height) / 16000), 60);
                 for (let i = 0; i < count; i++) {
                     particles.push(new Particle());
                 }
@@ -1116,9 +1055,9 @@
                         const dy = particles[i].y - particles[j].y;
                         const distance = Math.sqrt(dx * dx + dy * dy);
 
-                        if (distance < 135) {
+                        if (distance < 130) {
                             ctx.beginPath();
-                            ctx.strokeStyle = `rgba(0, 210, 255, ${0.14 * (1 - distance / 135)})`;
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - distance / 130)})`;
                             ctx.lineWidth = 0.8;
                             ctx.moveTo(particles[i].x, particles[i].y);
                             ctx.lineTo(particles[j].x, particles[j].y);
@@ -1133,9 +1072,7 @@
             resizeCanvas();
             animateParticles();
 
-            // ---------------------------------------------------------
-            // 3. Mouse-Tracking Spotlight Glow & 3D Card Tilt
-            // ---------------------------------------------------------
+            // 3. Mouse-Tracking Radial Spotlight & 3D Tilt on Project Cards
             document.querySelectorAll('.spotlight-card').forEach(card => {
                 card.addEventListener('mousemove', (e) => {
                     const rect = card.getBoundingClientRect();
@@ -1160,13 +1097,11 @@
                 });
             });
 
-            // ---------------------------------------------------------
-            // 4. Multi-Role Hero Typewriter
-            // ---------------------------------------------------------
+            // 4. Multi-Role Typewriter Subtitle
             const roles = [
-                "Python & Flask Backend Developer",
-                "BCA (AI & ML) 2nd-Year Student",
-                "Desktop Automation & Web Builder"
+                "Python & Flask Developer",
+                "BCA (AI & ML) Student",
+                "Automation & Web Builder"
             ];
             const typedEl = document.getElementById('typed-role');
             let roleIdx = 0;
@@ -1196,9 +1131,7 @@
             }
             runTypewriter();
 
-            // ---------------------------------------------------------
-            // 5. Interactive Developer Terminal Emulator
-            // ---------------------------------------------------------
+            // 5. Interactive Live Terminal Widget
             const termOutput = document.getElementById('terminal-output');
             const termForm = document.getElementById('terminal-form');
             const termInput = document.getElementById('terminal-input');
@@ -1206,49 +1139,56 @@
             const terminalResponses = {
                 help: `
                     <div class="text-slate-300 space-y-1">
-                        <p class="text-[#00d2ff] font-semibold">Available Commands:</p>
-                        <p><span class="text-[#10b981]">whoami</span>     — Display developer identity &amp; track</p>
-                        <p><span class="text-[#10b981]">projects</span>   — List featured software &amp; live deployments</p>
-                        <p><span class="text-[#10b981]">skills</span>     — Print core programming &amp; backend stack</p>
-                        <p><span class="text-[#10b981]">education</span>  — Show academic qualifications</p>
-                        <p><span class="text-[#10b981]">contact</span>    — View email, phone, GitHub &amp; LinkedIn</p>
-                        <p><span class="text-[#10b981]">clear</span>      — Clear terminal buffer</p>
+                        <p class="text-[#38bdf8] font-semibold">Available Commands:</p>
+                        <p><span class="text-emerald-400">about</span>      — Developer summary &amp; academic track</p>
+                        <p><span class="text-emerald-400">skills</span>     — Core programming, backend &amp; automation stack</p>
+                        <p><span class="text-emerald-400">projects</span>   — Summary of engineering projects</p>
+                        <p><span class="text-emerald-400">fintrack</span>   — Inspect FinTrack architecture &amp; live link</p>
+                        <p><span class="text-emerald-400">education</span>  — View BCA &amp; CBSE schooling details</p>
+                        <p><span class="text-emerald-400">contact</span>    — View email, phone, GitHub &amp; LinkedIn</p>
+                        <p><span class="text-emerald-400">clear</span>      — Clear terminal output</p>
                     </div>
                 `,
-                whoami: `
+                about: `
                     <div class="text-slate-300">
-                        <span class="text-white font-semibold">Piyush Shakya</span> | BCA (AI &amp; ML) 2nd Year @ GNIM (CCSU)<br>
-                        Role: Aspiring Software &amp; Python Backend Developer
-                    </div>
-                `,
-                projects: `
-                    <div class="text-slate-300 space-y-1.5">
-                        <p>1. <span class="text-[#10b981] font-semibold">[LIVE]</span> <span class="text-white">FinTrack</span> — Python, Flask, SQLite, Chart.js (<a href="https://personal-finance-tracker-1jgf.onrender.com/login" target="_blank" class="text-[#00d2ff] underline">Render Demo</a>)</p>
-                        <p>2. <span class="text-amber-400 font-semibold">[DEV]</span> <span class="text-white">Desktop AI Assistant</span> — Python, SpeechRecognition, PyAutoGUI</p>
-                        <p>3. <span class="text-purple-300 font-semibold">[PITCH]</span> <span class="text-white">ScamShield</span> — Fraud Detection Startup Concept</p>
-                        <p>4. <span class="text-[#10b981] font-semibold">[LIVE]</span> <span class="text-white">Developer Portfolio</span> — Hosted on GitHub Pages</p>
+                        <span class="text-white font-semibold">Piyush Shakya</span> — BCA (AI &amp; ML) 2nd-Year Student @ GNIM (CCSU)<br>
+                        Focused on practical Python &amp; Flask web applications, SQL-backed systems, and desktop automation tools.
                     </div>
                 `,
                 skills: `
                     <div class="text-slate-300 space-y-1">
-                        <p><span class="text-[#00d2ff]">Languages:</span> Python, SQL, C, Java, JavaScript (ES6+)</p>
-                        <p><span class="text-[#00d2ff]">Web &amp; DB:</span> Flask, HTML5, CSS3, Chart.js, SQLite, MySQL</p>
-                        <p><span class="text-[#00d2ff]">AI &amp; Tools:</span> Pandas, NumPy, SpeechRecognition, pyttsx3, PyAutoGUI, Git</p>
+                        <p><span class="text-[#38bdf8]">Languages:</span> Python, SQL, C, Java</p>
+                        <p><span class="text-[#38bdf8]">Web &amp; Backend:</span> Flask, HTML5, CSS3, JavaScript, Chart.js</p>
+                        <p><span class="text-[#38bdf8]">Data &amp; Automation:</span> Pandas, NumPy, SpeechRecognition, pyttsx3, pyautogui</p>
+                        <p><span class="text-[#38bdf8]">Databases &amp; Tools:</span> SQLite, MySQL, Git, GitHub, VS Code, Render, GitHub Pages</p>
+                    </div>
+                `,
+                projects: `
+                    <div class="text-slate-300 space-y-1.5">
+                        <p>01. <span class="text-emerald-400 font-semibold">[LIVE ON RENDER]</span> <span class="text-white">FinTrack — Personal Finance &amp; Expense Tracker</span></p>
+                        <p>02. <span class="text-amber-400 font-semibold">[LOCAL BUILD]</span> <span class="text-white">Voice-Controlled Desktop AI Assistant</span></p>
+                    </div>
+                `,
+                fintrack: `
+                    <div class="text-slate-300 space-y-1">
+                        <p><span class="text-white font-semibold">FinTrack</span> — Python, Flask, SQLite, Chart.js</p>
+                        <p>Features: Secure login, daily budget threshold alerts, category charts &amp; TSV export.</p>
+                        <p>Live URL: <a href="https://personal-finance-tracker-1jgf.onrender.com/login" target="_blank" rel="noopener noreferrer" class="text-[#38bdf8] underline">personal-finance-tracker-1jgf.onrender.com/login</a></p>
                     </div>
                 `,
                 education: `
                     <div class="text-slate-300 space-y-1">
-                        <p>• <span class="text-white">BCA (AI &amp; ML)</span> — Pursuing (2nd Year) | GNIM (CCSU)</p>
-                        <p>• <span class="text-white">Class XII (Humanities)</span> — CBSE | Govt. Boys Sr. Sec. School No. 2</p>
-                        <p>• <span class="text-white">Class X</span> — CBSE | Govt. Boys Sr. Sec. School No. 2</p>
+                        <p>• <span class="text-white">BCA (AI &amp; ML)</span> — Pursuing (2nd Year) | GNIM — GN Group of Institutions (CCSU)</p>
+                        <p>• <span class="text-white">Class XII (Humanities)</span> — CBSE | Government Boys Senior Secondary School No. 2</p>
+                        <p>• <span class="text-white">Class X</span> — CBSE | Government Boys Senior Secondary School No. 2</p>
                     </div>
                 `,
                 contact: `
                     <div class="text-slate-300 space-y-1">
-                        <p><span class="text-[#00d2ff]">Email:</span> piyushshakyavip@gmail.com</p>
-                        <p><span class="text-[#00d2ff]">Phone:</span> +91 8076306206</p>
-                        <p><span class="text-[#00d2ff]">GitHub:</span> github.com/piyushshakya-collab</p>
-                        <p><span class="text-[#00d2ff]">LinkedIn:</span> linkedin.com/in/piyush-shakya-71522841b</p>
+                        <p><span class="text-[#38bdf8]">Email:</span> piyushshakyavip@gmail.com</p>
+                        <p><span class="text-[#38bdf8]">Phone:</span> +91 8076306206</p>
+                        <p><span class="text-[#38bdf8]">GitHub:</span> github.com/piyushshakya-collab</p>
+                        <p><span class="text-[#38bdf8]">LinkedIn:</span> linkedin.com/in/piyush-shakya-71522841b</p>
                     </div>
                 `
             };
@@ -1258,17 +1198,17 @@
                 if (!cmd) return;
 
                 if (cmd === 'clear') {
-                    termOutput.innerHTML = `<div class="text-slate-400">Terminal cleared. Type <span class="text-[#10b981]">help</span> for commands.</div>`;
+                    termOutput.innerHTML = `<div class="text-slate-400">Terminal cleared. Type <span class="text-emerald-400">help</span> for commands.</div>`;
                     return;
                 }
 
                 const entry = document.createElement('div');
                 entry.className = 'pt-1';
-                const responseHtml = terminalResponses[cmd] || `<span class="text-rose-400">Command not found: '${cmd}'.</span> Type <span class="text-[#10b981]">help</span> for valid commands.`;
+                const responseHtml = terminalResponses[cmd] || `<span class="text-rose-400">Command not found: '${cmd}'.</span> Type <span class="text-emerald-400">help</span> for valid commands.`;
 
                 entry.innerHTML = `
-                    <div><span class="text-[#10b981]">piyush@gnim-dev</span>:<span class="text-[#00d2ff]">~$</span> <span class="text-white">${cmd}</span></div>
-                    <div class="pl-3 mt-1 border-l-2 border-[#00d2ff]/40">${responseHtml}</div>
+                    <div><span class="text-emerald-400">piyush@gnim-dev:~$</span> <span class="text-white">${cmd}</span></div>
+                    <div class="pl-3 mt-1 border-l-2 border-[#38bdf8]/40">${responseHtml}</div>
                 `;
                 termOutput.appendChild(entry);
                 termOutput.scrollTop = termOutput.scrollHeight;
@@ -1282,25 +1222,22 @@
 
             document.querySelectorAll('.term-chip').forEach(chip => {
                 chip.addEventListener('click', () => {
-                    const cmd = chip.getAttribute('data-cmd');
-                    executeCommand(cmd);
+                    executeCommand(chip.getAttribute('data-cmd'));
                 });
             });
 
-            // ---------------------------------------------------------
-            // 6. Filterable Interactive Tech Stack Matrix
-            // ---------------------------------------------------------
+            // 6. Filterable Technical Skills Matrix
             const filterBtns = document.querySelectorAll('.skill-filter-btn');
             const skillCards = document.querySelectorAll('.skill-card');
 
             filterBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
                     filterBtns.forEach(b => {
-                        b.classList.remove('bg-[#00d2ff]', 'text-[#06080d]', 'font-semibold');
-                        b.classList.add('bg-[#0d121d]', 'text-slate-300', 'font-medium');
+                        b.classList.remove('bg-[#38bdf8]', 'text-[#070b14]', 'font-semibold');
+                        b.classList.add('bg-[#0f172a]', 'text-slate-300', 'font-medium');
                     });
-                    btn.classList.remove('bg-[#0d121d]', 'text-slate-300', 'font-medium');
-                    btn.classList.add('bg-[#00d2ff]', 'text-[#06080d]', 'font-semibold');
+                    btn.classList.remove('bg-[#0f172a]', 'text-slate-300', 'font-medium');
+                    btn.classList.add('bg-[#38bdf8]', 'text-[#070b14]', 'font-semibold');
 
                     const filter = btn.getAttribute('data-filter');
                     skillCards.forEach(card => {
@@ -1314,24 +1251,23 @@
                 });
             });
 
-            // ---------------------------------------------------------
-            // 7. System Architecture & Details Modal
-            // ---------------------------------------------------------
+            // 7. System Architecture Modal (Strictly for the 2 Projects)
             const projectDetails = {
                 fintrack: {
-                    badge: '● LIVE ON RENDER — FULL-STACK WEB APP',
+                    badge: '● LIVE ON RENDER — FULL-STACK WEB APPLICATION',
                     title: 'FinTrack — Personal Finance & Expense Tracker',
                     flow: [
-                        'User Browser (HTML/CSS/Chart.js)',
-                        'Flask Backend Routes & Auth',
-                        'Daily Budget Limit Engine',
-                        'SQLite Database (finance.db)'
+                        'Client UI',
+                        'Flask Routes & Auth',
+                        'Daily Limit Analyzer',
+                        'SQLite (finance.db)',
+                        'Chart.js Analytics'
                     ],
                     highlights: [
-                        'Built secure session-based user registration and login authentication in Flask.',
-                        'Engineered an automated Daily Spending Limit Analyzer that calculates daily burn rate and triggers visual overspending warnings.',
-                        'Integrated dynamic Chart.js doughnut & bar charts for real-time category expense breakdown.',
-                        'Deployed live on Render cloud infrastructure (note: free-tier instance takes ~20-30s on initial cold start).'
+                        'Implements secure session-based user login and isolated per-user expense records.',
+                        'Automated Daily Limit Analyzer monitors daily spending velocity and alerts users before exceeding daily budget thresholds.',
+                        'Generates interactive Chart.js visual breakdowns by expense category alongside one-click TSV data export.',
+                        'Hosted live on Render cloud platform (note: free-tier server wakes in ~20–30s on initial cold visit).'
                     ],
                     links: [
                         { label: 'Launch Live Demo ↗', url: 'https://personal-finance-tracker-1jgf.onrender.com/login', primary: true },
@@ -1339,58 +1275,23 @@
                     ]
                 },
                 assistant: {
-                    badge: '◐ IN PROGRESS — DESKTOP AUTOMATION',
+                    badge: '◐ IN PROGRESS • LOCAL BUILD — DESKTOP AUTOMATION',
                     title: 'Voice-Controlled Desktop AI Assistant',
                     flow: [
-                        'Microphone Input',
+                        'Voice Input',
                         'SpeechRecognition Engine',
                         'Command Intent Parser',
-                        'PyAutoGUI / OS Execution',
-                        'pyttsx3 Voice Response'
+                        'pyautogui / Windows API',
+                        'pyttsx3 Audio Output'
                     ],
                     highlights: [
-                        'Captures real-time microphone audio streams and converts speech to text via Python SpeechRecognition.',
-                        'Maps natural voice commands to Windows OS operations, browser actions, and Visual Studio Code automation shortcuts.',
-                        'Provides low-latency offline spoken feedback using pyttsx3 text-to-speech synthesis.',
-                        'Currently under active local development and refinement (not yet deployed live).'
+                        'Captures live microphone voice commands and converts speech to text via Python SpeechRecognition.',
+                        'Parses spoken intents to automate Windows OS tasks, open applications, and trigger Visual Studio Code developer workflows.',
+                        'Delivers instant offline voice feedback through pyttsx3 speech synthesis.',
+                        'Currently in active local development (not deployed live).'
                     ],
                     links: [
-                        { label: 'Explore GitHub Profile ↗', url: 'https://github.com/piyushshakya-collab', primary: true }
-                    ]
-                },
-                scamshield: {
-                    badge: '★ STARTUP CONCEPT — GNIM COMPETITION',
-                    title: 'ScamShield — Fraud Detection Startup Pitch',
-                    flow: [
-                        'Suspicious URL / Message Input',
-                        'Pattern & Risk Heuristic Check',
-                        'Threat Score Classification',
-                        'User Alert & Safe Guidance'
-                    ],
-                    highlights: [
-                        'Conceptualized and pitched at the GN Group of Institutes startup competition.',
-                        'Designed around helping everyday digital users verify suspicious links, phishing messages, and payment fraud attempts in real time.',
-                        'Focused on accessible user education and proactive scam prevention workflows.'
-                    ],
-                    links: []
-                },
-                portfolio: {
-                    badge: '● LIVE ON GITHUB PAGES — FRONTEND ARCHITECTURE',
-                    title: 'Personal Developer Portfolio Website',
-                    flow: [
-                        'Single-File HTML5 / Tailwind',
-                        'Canvas 2D Particle Engine',
-                        'Interactive Terminal & Ctrl+K',
-                        'GitHub Pages Static CDN'
-                    ],
-                    highlights: [
-                        'Zero external image dependencies — uses pure inline SVGs, CSS glassmorphism, and HTML5 Canvas for instant load times.',
-                        'Includes a live interactive zsh-style developer terminal emulator and keyboard-accessible Ctrl+K Command Palette.',
-                        'Responsive mobile-first layout with mouse-tracking radial border spotlights and 3D perspective card tilt.'
-                    ],
-                    links: [
-                        { label: 'Visit Live Portfolio ↗', url: 'https://piyushshakya-collab.github.io', primary: true },
-                        { label: 'View Repository ↗', url: 'https://github.com/piyushshakya-collab/piyushshakya-collab.github.io', primary: false }
+                        { label: 'View GitHub Profile ↗', url: 'https://github.com/piyushshakya-collab', primary: true }
                     ]
                 }
             };
@@ -1411,33 +1312,25 @@
                     modalBadge.textContent = data.badge;
                     modalTitle.textContent = data.title;
 
-                    // Render Architecture Flow Steps
                     modalFlow.innerHTML = data.flow.map((step, idx) => `
-                        <div class="px-3 py-2 rounded-lg bg-[#0d121d] border border-[#00d2ff]/30 text-xs font-mono text-white shadow-sm">
+                        <div class="px-3 py-2 rounded-lg bg-[#0f172a] border border-[#38bdf8]/35 text-xs font-mono text-white shadow-sm">
                             ${step}
                         </div>
-                        ${idx < data.flow.length - 1 ? '<span class="flow-arrow text-[#10b981] font-mono font-bold text-center">→</span>' : ''}
+                        ${idx < data.flow.length - 1 ? '<span class="flow-arrow text-emerald-400 font-mono font-bold text-center">→</span>' : ''}
                     `).join('');
 
-                    // Render Highlights
                     modalHighlights.innerHTML = data.highlights.map(item => `
                         <li class="flex items-start gap-2.5">
-                            <span class="text-[#00d2ff] font-mono mt-0.5">▹</span>
+                            <span class="text-[#38bdf8] font-mono mt-0.5">▹</span>
                             <span>${item}</span>
                         </li>
                     `).join('');
 
-                    // Render Links
-                    if (data.links.length > 0) {
-                        modalLinks.classList.remove('hidden');
-                        modalLinks.innerHTML = data.links.map(link => `
-                            <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${link.primary ? 'bg-[#00d2ff] text-[#06080d] hover:brightness-110' : 'bg-white/5 text-slate-200 border border-white/10 hover:border-[#00d2ff]/40'}">
-                                ${link.label}
-                            </a>
-                        `).join('');
-                    } else {
-                        modalLinks.classList.add('hidden');
-                    }
+                    modalLinks.innerHTML = data.links.map(link => `
+                        <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${link.primary ? 'bg-[#38bdf8] text-[#070b14] hover:brightness-110' : 'bg-white/5 text-slate-200 border border-white/10 hover:border-[#38bdf8]/40'}">
+                            ${link.label}
+                        </a>
+                    `).join('');
 
                     archModal.classList.remove('hidden');
                     archModal.classList.add('flex');
@@ -1454,24 +1347,22 @@
                 if (e.target === archModal) closeArchModal();
             });
 
-            // ---------------------------------------------------------
-            // 8. Command Palette (Ctrl+K / Cmd+K)
-            // ---------------------------------------------------------
+            // 8. Command Palette Modal (Ctrl+K / Cmd+K)
             const cmdModal = document.getElementById('cmd-modal');
             const cmdInput = document.getElementById('cmd-search-input');
             const cmdResults = document.getElementById('cmd-results');
 
             const commandActions = [
-                { label: 'Jump to About & Engineering Profile', tag: 'Section', action: () => { window.location.hash = '#about'; } },
-                { label: 'Jump to Tech Stack Matrix', tag: 'Section', action: () => { window.location.hash = '#skills'; } },
-                { label: 'Jump to Featured Projects', tag: 'Section', action: () => { window.location.hash = '#projects'; } },
+                { label: 'Jump to About & Builder Profile', tag: 'Section', action: () => { window.location.hash = '#about'; } },
+                { label: 'Jump to Technical Skills Matrix', tag: 'Section', action: () => { window.location.hash = '#skills'; } },
+                { label: 'Jump to Featured Engineering Projects', tag: 'Section', action: () => { window.location.hash = '#projects'; } },
                 { label: 'Jump to Education Timeline', tag: 'Section', action: () => { window.location.hash = '#education'; } },
                 { label: 'Jump to Contact Section', tag: 'Section', action: () => { window.location.hash = '#contact'; } },
-                { label: 'Launch FinTrack Live App (Render)', tag: 'External', action: () => { window.open('https://personal-finance-tracker-1jgf.onrender.com/login', '_blank', 'noopener'); } },
+                { label: 'Open FinTrack Live Demo (Render)', tag: 'External', action: () => { window.open('https://personal-finance-tracker-1jgf.onrender.com/login', '_blank', 'noopener'); } },
                 { label: 'Open GitHub Profile (piyushshakya-collab)', tag: 'External', action: () => { window.open('https://github.com/piyushshakya-collab', '_blank', 'noopener'); } },
                 { label: 'Open LinkedIn Profile', tag: 'External', action: () => { window.open('https://www.linkedin.com/in/piyush-shakya-71522841b', '_blank', 'noopener'); } },
-                { label: 'Copy Email Address (piyushshakyavip@gmail.com)', tag: 'Action', action: () => { copyToClipboard('piyushshakyavip@gmail.com', 'Email'); } },
-                { label: 'Copy Phone Number (+91 8076306206)', tag: 'Action', action: () => { copyToClipboard('+91 8076306206', 'Phone number'); } }
+                { label: 'Copy Email (piyushshakyavip@gmail.com)', tag: 'Action', action: () => { copyToClipboard('piyushshakyavip@gmail.com', 'Email'); } },
+                { label: 'Copy Phone (+91 8076306206)', tag: 'Action', action: () => { copyToClipboard('+91 8076306206', 'Phone number'); } }
             ];
 
             let selectedCmdIndex = 0;
@@ -1479,7 +1370,7 @@
 
             function renderCommandList() {
                 cmdResults.innerHTML = filteredCommands.map((item, idx) => `
-                    <button type="button" data-idx="${idx}" class="cmd-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-mono transition-colors ${idx === selectedCmdIndex ? 'bg-[#00d2ff]/15 text-[#00d2ff] border border-[#00d2ff]/30' : 'text-slate-300 hover:bg-white/5'}">
+                    <button type="button" data-idx="${idx}" class="cmd-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-mono transition-colors ${idx === selectedCmdIndex ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30' : 'text-slate-300 hover:bg-white/5'}">
                         <span>${item.label}</span>
                         <span class="text-[10px] px-2 py-0.5 rounded bg-white/5 text-slate-400">${item.tag}</span>
                     </button>
@@ -1550,9 +1441,7 @@
                 }
             });
 
-            // ---------------------------------------------------------
-            // 9. One-Click Clipboard Copy, Toast & Quick Mailto Form
-            // ---------------------------------------------------------
+            // 9. One-Click Clipboard Copy, Toast & Mailto Form
             const toast = document.getElementById('toast-notification');
             const toastMsg = document.getElementById('toast-message');
             const clipHelper = document.getElementById('clipboard-helper');
@@ -1595,9 +1484,7 @@
                 showToast('Opening your email client...');
             });
 
-            // ---------------------------------------------------------
             // 10. Mobile Menu & Scroll Reveal Observer
-            // ---------------------------------------------------------
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             const iconOpen = document.getElementById('menu-icon-open');
